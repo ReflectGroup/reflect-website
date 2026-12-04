@@ -503,6 +503,7 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
   .story{grid-template-columns:1fr;gap:0}
   .story-stage{order:-1;top:calc(env(safe-area-inset-top,0px) + 4.2rem);height:min(52vh,420px);z-index:2}
   .story-steps li{min-height:60vh;justify-content:flex-end;padding-bottom:6vh}
+  .story-stage::before{content:"";position:absolute;left:-20px;right:-20px;top:-4.4rem;bottom:-1.2rem;background:linear-gradient(var(--paper) 88%,transparent);z-index:-1}
   .story-steps li{position:relative;z-index:1}
   .tb{font-size:.68rem}.tb td{padding:.42rem .3rem}.tb th{padding:.4rem .3rem}.tb td small,.sheet-head .hide-s{display:none}.sheet-body,.lay{padding:0}.lay{inset:.8rem}
   .q{font-size:.72rem;padding:.55rem .7rem}
@@ -1432,12 +1433,17 @@ addEventListener('DOMContentLoaded',()=>{
     .to('#story .q .adj',{opacity:1,duration:.15,stagger:.1},3.35)
     .to('#story .q .lv',{opacity:1,duration:.15,stagger:.1},3.55)
     .to({},{duration:.25});
+  /* Hold the drawing sheet in view with GSAP rather than CSS sticky, which some browsers and app views ignore */
+  const stage=st.querySelector('.story-stage'), story=st.querySelector('.story');
+  const off=()=>matchMedia('(max-width:900px)').matches?Math.round(4.2*parseFloat(getComputedStyle(document.documentElement).fontSize)):Math.round(innerHeight*.12);
+  gsap.set(stage,{position:'relative',top:'auto'});
+  ScrollTrigger.create({trigger:story,pin:stage,pinSpacing:false,start:()=>'top top+='+off(),end:()=>'bottom top+='+(off()+stage.offsetHeight),invalidateOnRefresh:true});
   const labels=['S-201 Rev C','Bill · unpriced','Bill · rated','Quotations levelled'];
   let cur=-1;
   const mark=k=>{ if(k===cur) return; cur=k; steps.forEach((s,j)=>s.classList.toggle('on',j===k)); if(lbl) lbl.textContent=labels[k]; };
   ScrollTrigger.create({trigger:'#story .story-steps',start:'top 55%',end:'bottom 55%',scrub:reduce?false:.6,
     animation:reduce?undefined:tl,
-    onUpdate:self=>{ const k=Math.min(3,Math.floor(self.progress*4)); mark(k); if(reduce) tl.progress(Math.min(1,(k+1)/4)); }});
+    onUpdate:self=>{ const k=Math.max(0,Math.min(3,Math.floor(self.progress*4))); mark(k); if(reduce) tl.progress(Math.min(1,(k+1)/4)); }});
   if(reduce) tl.progress(.25);
   mark(0);
 });
