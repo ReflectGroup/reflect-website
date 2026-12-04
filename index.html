@@ -546,6 +546,28 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
 
 /* Video slides in the reel */
 .reel .slide video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Example bill card */
+.xb{display:flex;flex-direction:column;gap:1.4rem;margin-top:clamp(2rem,4vw,3rem);padding:clamp(1.3rem,3vw,2.2rem);border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(43,41,38,.04),0 18px 36px -18px rgba(43,41,38,.18);transition:transform .45s,box-shadow .45s,border-color .45s}
+@media (hover:hover){.xb:hover{transform:translateY(-4px);border-color:var(--bronze);box-shadow:0 2px 4px rgba(43,41,38,.05),0 24px 48px -18px rgba(43,41,38,.26)}}
+.xb-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem 3rem;align-items:flex-end}
+.xb-k{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.xb-t{font-family:var(--display);font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;margin-top:.5rem;font-variant-numeric:tabular-nums}
+.xb-s{font-size:.82rem;color:var(--ink-2);margin-top:.4rem}
+.xb-n{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin:0}
+.xb-n dt{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.xb-n dd{margin:.2rem 0 0;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.xb-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px}
+.xb-bar i{flex:0 0 var(--w);background:var(--c)}
+html.js .xb-bar i{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .xb-bar.in i{transform:none}
+.xb-leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.45rem 1.6rem;font-size:.82rem;color:var(--ink-2)}
+.xb-leg li{display:flex;align-items:center;gap:.55rem;min-width:0}
+.xb-leg span{flex:none;width:.7rem;height:.7rem;border-radius:3px;background:var(--c)}
+.xb-leg b{margin-left:auto;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.xb .btn{align-self:flex-start}
+@media (max-width:600px){.xb-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;width:100%}.xb-n dt{letter-spacing:.1em}}
+@media (prefers-reduced-motion:reduce){html.js .xb-bar i{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -821,73 +843,16 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
   <section class="band" id="sample" aria-labelledby="sampleT">
     <div class="wrap">
       <div class="intro" data-fx="fade">
-        <div><div class="eyebrow">Sample bill</div><h2 id="sampleT">What the client receives.</h2></div>
-        <p>An extract from an illustrative concrete trade, with the three schedules that accompany every bill. Select an item to see where its quantity comes from.</p>
+        <div><div class="eyebrow">Example bill</div><h2 id="sampleT">What the client receives.</h2></div>
+        <p>A rated bill from a recent project, anonymised and published in full: every measured item and rate, the programme and cashflow, and the clarifications, assumptions and exclusions on which it rests.</p>
       </div>
-      <div class="sb">
-        <div class="sb-tabs" role="tablist" aria-label="Sample bill">
-          <button role="tab" id="sbt-1" aria-controls="sbp-1" aria-selected="true">Bill of quantities</button>
-          <button role="tab" id="sbt-2" aria-controls="sbp-2" aria-selected="false" tabindex="-1">Assumptions</button>
-          <button role="tab" id="sbt-3" aria-controls="sbp-3" aria-selected="false" tabindex="-1">Risk register</button>
-          <button role="tab" id="sbt-4" aria-controls="sbp-4" aria-selected="false" tabindex="-1">Value schedule</button>
-        </div>
-        <div class="sb-panel" role="tabpanel" id="sbp-1" aria-labelledby="sbt-1">
-          <div class="sb-head"><span><b>Trade 05</b> &middot; Concrete</span><span>Measured from S-201 Rev C and GR-01</span></div>
-          <table>
-            <thead><tr><th>Item</th><th>Description</th><th class="n">Qty</th><th>Unit</th><th>Source</th></tr></thead>
-            <tbody>
-              <tr class="it" tabindex="0" aria-expanded="false"><td>05.01</td><td>Concrete 32 MPa in ground slab, 200 thick<span class="chev">&rsaquo;</span></td><td class="n">60.52</td><td>m³</td><td class="ref">S-201 C</td></tr>
-              <tr class="src" hidden><td colspan="5">Slab between grids A&ndash;D and 1&ndash;3: <code>24.600 &times; 12.300 = 302.58 m²</code>, &times; <code>0.200</code> thick = <code>60.52 m³</code>. Thickness from S-201 section 2.</td></tr>
-              <tr class="it" tabindex="0" aria-expanded="false"><td>05.02</td><td>Concrete 32 MPa in edge thickening, 300 &times; 400 below slab<span class="chev">&rsaquo;</span></td><td class="n">8.86</td><td>m³</td><td class="ref">S-201 C</td></tr>
-              <tr class="src" hidden><td colspan="5">Perimeter <code>2 &times; (24.600 + 12.300) = 73.80 m</code>, &times; <code>0.300 &times; 0.400</code> = <code>8.86 m³</code>. Detail 4 on S-201.</td></tr>
-              <tr class="it" tabindex="0" aria-expanded="false"><td>05.03</td><td>Reinforcement mesh SL82 in ground slab<span class="chev">&rsaquo;</span></td><td class="n">302.58</td><td>m²</td><td class="ref">S-201 C</td></tr>
-              <tr class="src" hidden><td colspan="5">Net slab area, <code>302.58 m²</code>. Laps allowed in the rate (assumption 3).</td></tr>
-              <tr class="it" tabindex="0" aria-expanded="false"><td>05.04</td><td>Reinforcement N12 bars in edge thickening<span class="chev">&rsaquo;</span></td><td class="n">0.53</td><td>t</td><td class="ref">S-001 B</td></tr>
-              <tr class="src" hidden><td colspan="5">Not detailed. Taken at the stated ratio of <code>60 kg/m³</code>: <code>8.86 &times; 60 = 532 kg</code> = <code>0.53 t</code> (assumption 2).</td></tr>
-              <tr class="it" tabindex="0" aria-expanded="false"><td>05.05</td><td>Formwork to slab edge, 200 high<span class="chev">&rsaquo;</span></td><td class="n">73.80</td><td>m</td><td class="ref">S-201 C</td></tr>
-              <tr class="src" hidden><td colspan="5">Slab perimeter, <code>2 &times; (24.600 + 12.300) = 73.80 m</code>.</td></tr>
-              <tr class="it" tabindex="0" aria-expanded="false"><td>05.06</td><td>Polythene membrane 0.2 mm under slab, laps taped<span class="chev">&rsaquo;</span></td><td class="n">302.58</td><td>m²</td><td class="ref">S-201 C</td></tr>
-              <tr class="src" hidden><td colspan="5">Net slab area, <code>302.58 m²</code>. Laps allowed in the rate.</td></tr>
-              <tr class="it" tabindex="0" aria-expanded="false"><td>05.07</td><td>Sawn control joints with sealant<span class="chev">&rsaquo;</span></td><td class="n">36.90</td><td>m</td><td class="ref">S-201 C</td></tr>
-              <tr class="src" hidden><td colspan="5">Joints on grid 2, <code>24.600</code>, and grid C, <code>12.300</code>: <code>36.90 m</code>.</td></tr>
-              <tr class="it" tabindex="0" aria-expanded="false"><td>05.08</td><td>Excavation in rock below slab<span class="pv">Provisional</span><span class="chev">&rsaquo;</span></td><td class="n">20.00</td><td>m³</td><td class="ref">GR-01</td></tr>
-              <tr class="src" hidden><td colspan="5">The geotechnical report records sandstone at 0.8 to 1.2 m. Its extent is unknown, so a provisional quantity is carried and priced separately (risk register, item 1).</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="sb-panel" role="tabpanel" id="sbp-2" aria-labelledby="sbt-2" hidden>
-          <table>
-            <thead><tr><th>No.</th><th>Assumption</th><th>Applies to</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td>Slab thickness of 200 taken from S-201 section 2. No thickness is shown on the architectural drawings.</td><td>05.01</td></tr>
-              <tr><td>2</td><td>Reinforcement in edge thickenings is not detailed; taken at 60 kg/m³.</td><td>05.04</td></tr>
-              <tr><td>3</td><td>Mesh and membrane measured net; laps allowed in the rate.</td><td>05.03, 05.06</td></tr>
-              <tr><td>4</td><td>Sub-grade preparation and compaction measured in Trade 02, Earthworks.</td><td>&mdash;</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="sb-panel" role="tabpanel" id="sbp-3" aria-labelledby="sbt-3" hidden>
-          <table>
-            <thead><tr><th>No.</th><th>Exposure</th><th>Source</th><th>Treatment in the bill</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td>Rock below slab level; extent unknown</td><td>GR-01</td><td>Provisional quantity, item 05.08, priced separately</td></tr>
-              <tr><td>2</td><td>Slab level at grid C differs by 50 mm between architectural and structural drawings</td><td>A-101 / S-201</td><td>Notified as a discrepancy; measured to the structural level</td></tr>
-              <tr><td>3</td><td>Program allows one week for the slab pour</td><td>Tender program</td><td>Pump and labour to be priced for a single pour</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="sb-panel" role="tabpanel" id="sbp-4" aria-labelledby="sbt-4" hidden>
-          <table>
-            <thead><tr><th>No.</th><th>Alternative</th><th>Condition</th><th>Effect</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td>Fibre-reinforced concrete in lieu of SL82 mesh</td><td>Subject to the engineer's approval</td><td>Removes mesh placing; shortens the pour cycle</td></tr>
-              <tr><td>2</td><td>Edge thickening formed against the excavation</td><td>Where ground conditions permit</td><td>Removes slab edge formwork below ground</td></tr>
-              <tr><td>3</td><td>25 MPa in lieu of 32 MPa</td><td>Where the exposure classification permits</td><td>Lower concrete supply rate</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="sb-foot"><p>Illustrative extract. Not taken from a client project.</p><button class="btn" type="button" data-open-form>Request a fee proposal <span aria-hidden="true">&rarr;</span></button></div>
+      <a class="xb" href="https://reflect-bills.vercel.app/example/" target="_blank" rel="noopener">
+        <div class="xb-top"><div><div class="xb-k">Shopping centre redevelopment, Sydney NSW &middot; Rev 11</div><div class="xb-t">$67.4m</div><div class="xb-s">Total including provisional sums, excluding GST</div></div>
+          <dl class="xb-n"><div><dt>Trades</dt><dd>33</dd></div><div><dt>Measured items</dt><dd>2,651</dd></div><div><dt>Clarifications</dt><dd>34</dd></div><div><dt>Assumptions</dt><dd>33</dd></div><div><dt>Car spaces</dt><dd>505</dd></div></dl></div>
+        <div class="xb-bar" aria-hidden="true"><i style="--w:16.53%;--c:#8E9AAF" title="Preliminaries and consultants: $11.1m"></i><i style="--w:12.60%;--c:#D4A373" title="Demolition, excavation and shoring: $8.5m"></i><i style="--w:22.14%;--c:#7FA99B" title="Structure: $14.9m"></i><i style="--w:9.41%;--c:#9DB4CF" title="Envelope: $6.3m"></i><i style="--w:16.17%;--c:#C9918F" title="Services: $10.9m"></i><i style="--w:9.24%;--c:#ADA0C8" title="Fitout and finishes: $6.2m"></i><i style="--w:6.07%;--c:#A8B88A" title="Civil, stormwater and landscaping: $4.1m"></i><i style="--w:3.24%;--c:#D9B48F" title="Provisional sums: $2.2m"></i><i style="--w:4.61%;--c:#BFB8AE" title="Overheads and margin: $3.1m"></i></div>
+        <ul class="xb-leg"><li><span style="--c:#8E9AAF"></span>Preliminaries and consultants<b>$11.1m</b></li><li><span style="--c:#D4A373"></span>Demolition, excavation and shoring<b>$8.5m</b></li><li><span style="--c:#7FA99B"></span>Structure<b>$14.9m</b></li><li><span style="--c:#9DB4CF"></span>Envelope<b>$6.3m</b></li><li><span style="--c:#C9918F"></span>Services<b>$10.9m</b></li><li><span style="--c:#ADA0C8"></span>Fitout and finishes<b>$6.2m</b></li><li><span style="--c:#A8B88A"></span>Civil, stormwater and landscaping<b>$4.1m</b></li><li><span style="--c:#D9B48F"></span>Provisional sums<b>$2.2m</b></li><li><span style="--c:#BFB8AE"></span>Overheads and margin<b>$3.1m</b></li></ul>
+        <span class="btn">Open the example bill <span aria-hidden="true">&rarr;</span></span>
+      </a>
     </div>
   </section>
 
@@ -1416,13 +1381,11 @@ if(ADDONS.CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a
   box.addEventListener('pointerleave',()=>{t.style.transform='';});
 })();
 
-/* Sample bill: tabs and expandable source rows */
+/* Example bill: bars grow in when seen */
 (function(){
-  const sb=document.querySelector('.sb'); if(!sb) return;
-  const tabs=[...sb.querySelectorAll('[role=tab]')];
-  const sel=k=>{tabs.forEach((b,j)=>{const on=j===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});};
-  tabs.forEach((b,k)=>{b.addEventListener('click',()=>sel(k));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){e.preventDefault();const n=(k+d+tabs.length)%tabs.length;sel(n);tabs[n].focus();}});});
-  sb.querySelectorAll('tr.it').forEach(r=>{const tog=()=>{const o=r.getAttribute('aria-expanded')!=='true';r.setAttribute('aria-expanded',o);r.nextElementSibling.hidden=!o;}; r.addEventListener('click',tog); r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
+  const b=document.querySelector('.xb-bar'); if(!b) return;
+  if(!('IntersectionObserver' in window)){b.classList.add('in');return;}
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('in');o.disconnect();}}),{threshold:.5}); o.observe(b);
 })();
 
 /* Reel: play video slides only while shown */
