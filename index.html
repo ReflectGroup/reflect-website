@@ -445,6 +445,107 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
 
 
 @media (prefers-reduced-motion:reduce){#splash{transition:none}html{scroll-behavior:auto}}
+/* ---------- Add-ons (preview) ---------- */
+.btn.ghost{background:transparent;color:var(--bronze);box-shadow:inset 0 0 0 1px var(--bronze)}
+.btn.ghost:hover,.btn.ghost:focus-visible{animation:none;background:var(--bronze);color:var(--paper);box-shadow:0 0 22px rgba(201,169,122,.55)}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 1.5rem);transform:translate(-50%,1rem);background:var(--ink);color:var(--paper);font-size:.85rem;padding:.8rem 1.2rem;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:60;max-width:calc(100vw - 2rem)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 3D tilt on the hero mark */
+.hero-mark{perspective:900px}
+.hero-mark .tilt{display:flex;align-items:center;gap:1.1rem;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.hero-mark .tilt canvas{transform:translateZ(40px)}
+.hero-mark .tilt .hero-word{transform:translateZ(14px)}
+.hero-mark .tilt .hero-word:not(.in){transform:translateZ(14px) translateX(10px)}
+
+/* Process story */
+.story{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5rem);margin-top:clamp(2.5rem,5vw,4rem);align-items:start}
+.story-steps{list-style:none;margin:0;padding:0}
+.story-steps li{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:.6rem;opacity:.28;transition:opacity .5s}
+.story-steps li.on{opacity:1}
+.story-steps .k{font-size:.68rem;letter-spacing:.22em;color:var(--bronze);font-weight:400}
+.story-steps h3{font-family:var(--display);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15}
+.story-steps p{color:var(--ink-2);max-width:40ch}
+.story-stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12vh);height:min(76vh,560px)}
+.sheet{position:relative;height:100%;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(43,41,38,.05),0 24px 48px -20px rgba(43,41,38,.22);overflow:hidden;font-variant-numeric:tabular-nums}
+.sheet-head{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--mist);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.sheet-head b{font-weight:500;color:var(--ink)}
+.sheet-body{position:absolute;inset:2.6rem 0 0 0;padding:1.1rem}
+.lay{position:absolute;inset:1.1rem}
+.lay-plan svg{width:100%;height:100%;display:block}
+.lay-plan .ln{fill:none;stroke:var(--ink);stroke-width:1.6}
+.lay-plan .gd{fill:none;stroke:var(--sand);stroke-width:.8;stroke-dasharray:4 4}
+.lay-plan .dm{stroke:var(--bronze);stroke-width:.9;fill:none}
+.lay-plan text{font-family:var(--body);font-size:10px;fill:var(--bronze);letter-spacing:.06em}
+.lay-plan .ar{font-size:15px;fill:var(--ink);font-weight:500}
+.lay-plan .gl{font-size:9px;fill:var(--mute)}
+.tb{width:100%;border-collapse:collapse;font-size:.78rem}
+.tb th{font-weight:400;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:left;padding:.45rem .4rem;border-bottom:1px solid var(--line)}
+.tb td{padding:.55rem .4rem;border-bottom:1px solid var(--mist);vertical-align:top}
+.tb .n{text-align:right;white-space:nowrap}
+.tb td small{display:block;font-size:.66rem;color:var(--mute);margin-top:.1rem}
+.tb .tot td{border-bottom:0;border-top:1px solid var(--ink);font-weight:500}
+.tb .prov td:first-child{color:var(--bronze)}
+.quotes{display:flex;flex-direction:column;gap:.6rem}
+.quotes h4{margin:0 0 .2rem;font-weight:400;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem 1rem;padding:.75rem .9rem;border:1px solid var(--mist);border-radius:10px;font-size:.8rem;background:var(--paper)}
+.q b{font-weight:500}
+.q .hd{color:var(--mute)}
+.q .adj{grid-column:1/-1;font-size:.72rem;color:var(--bronze)}
+.q .lv{font-weight:500}
+.q.rec{border-color:var(--bronze);box-shadow:0 0 0 1px var(--bronze),0 10px 24px -12px rgba(138,117,87,.45)}
+.q .tag{grid-column:1/-1;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);font-weight:500}
+.story-note{margin-top:1rem;font-size:.72rem;color:var(--mute);text-align:right}
+/* Without the script, show the rated bill only */
+.lay-plan,.lay-quotes{opacity:0}
+@media (max-width:900px){
+  .story{grid-template-columns:1fr;gap:0}
+  .story-stage{order:-1;top:calc(env(safe-area-inset-top,0px) + 4.2rem);height:min(52vh,420px);z-index:2}
+  .story-steps li{min-height:60vh;justify-content:flex-end;padding-bottom:6vh}
+  .story-steps li{position:relative;z-index:1}
+  .tb{font-size:.68rem}.tb td{padding:.42rem .3rem}.tb th{padding:.4rem .3rem}.tb td small,.sheet-head .hide-s{display:none}.sheet-body,.lay{padding:0}.lay{inset:.8rem}
+  .q{font-size:.72rem;padding:.55rem .7rem}
+}
+
+/* Sample bill */
+.sb{margin-top:clamp(2rem,4vw,3rem);border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(43,41,38,.04),0 18px 36px -18px rgba(43,41,38,.18);overflow:hidden}
+.sb-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.sb-tabs button{flex:none;font:inherit;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;padding:1rem 1.2rem;cursor:pointer;min-height:2.75rem}
+.sb-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--bronze)}
+.sb-panel{padding:.6rem clamp(.6rem,2vw,1.4rem) 1.2rem;overflow-x:auto}
+.sb-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding:.8rem .4rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sb-head b{color:var(--ink);font-weight:500}
+.sb table{width:100%;min-width:560px;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}
+.sb th{font-weight:400;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:left;padding:.55rem .5rem;border-bottom:1px solid var(--line)}
+.sb td{padding:.7rem .5rem;border-bottom:1px solid var(--mist);vertical-align:top}
+.sb .n{text-align:right;white-space:nowrap}
+.sb tr.it{cursor:pointer;transition:background .2s}
+.sb tr.it:hover,.sb tr.it:focus-visible{background:var(--paper)}
+.sb tr.it td:first-child{color:var(--bronze);white-space:nowrap}
+.sb tr.it .ref{font-size:.74rem;color:var(--mute)}
+.sb tr.it .chev{display:inline-block;margin-left:.4rem;color:var(--sand);transition:transform .3s}
+.sb tr.it[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.sb tr.src td{background:var(--paper-2);font-size:.8rem;color:var(--ink-2);padding:.8rem 1rem .9rem 2.6rem;border-left:2px solid var(--bronze)}
+.sb tr.src code{font-family:inherit;font-weight:500;color:var(--ink)}
+.sb .pv{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);border:1px solid var(--sand);border-radius:999px;padding:.1rem .45rem;margin-left:.4rem;white-space:nowrap}
+.sb-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center;margin-top:1.2rem}
+.sb-foot p{font-size:.72rem;color:var(--mute)}
+
+/* Insights strip */
+.ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:end;padding:clamp(1.6rem,3vw,2.4rem);border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+.ins h2{font-family:var(--display);font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.2;margin:.6rem 0 .6rem}
+.ins p{color:var(--ink-2);font-size:.92rem}
+.ins form{display:flex;gap:.6rem;flex-wrap:wrap}
+.ins input[type=email]{flex:1 1 14rem;min-width:0;font:inherit;font-size:.95rem;padding:.85rem 1.1rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+.ins .fine{font-size:.72rem;color:var(--mute);margin-top:.7rem}
+.ins .fine a{color:inherit}
+.ins .read{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);text-decoration:none;font-weight:400;display:inline-block;margin-top:1rem}
+@media (max-width:820px){.ins{grid-template-columns:1fr}}
+@media (max-width:600px){.sb table{min-width:0;font-size:.8rem}.sb th:last-child,.sb tr.it td.ref{display:none}.sb tr.src td{padding:.7rem .7rem .8rem 1rem}.sb td{padding:.6rem .35rem}}
+
+/* Video slides in the reel */
+.reel .slide video{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -472,7 +573,7 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
 <div id="menu" aria-hidden="true">
   <div class="inner">
     <nav aria-label="Sections">
-      <a href="#services">Services</a><a href="#approach">Methodology</a><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#approach">Methodology</a><a href="#work">Projects</a><a href="#about">About</a><a href="/insights/">Insights</a><a href="#contact">Contact</a>
     </nav>
     <div class="side">
       <a class="brand" href="#top" aria-label="Reflect Group"><canvas id="menuMark" width="68" height="68" aria-hidden="true"></canvas><b class="rg" aria-hidden="true"><span class="rg-a">Ref<span class="rg-l">l</span></span><span class="rg-b"><span class="m">e</span><span class="m">c</span><span class="m">t</span></span><small>Group</small></b></a>
@@ -553,13 +654,13 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
       <p class="lede">A quantity surveying and estimating practice that serves builders, subcontractors, developers and architects on public and private projects.</p>
     </div>
     <div class="side" data-fx="right">
-      <div class="hero-mark" aria-hidden="true"><canvas id="heroMark"></canvas><div class="hero-word rg" id="heroWord"><span class="rg-a">Ref<span class="rg-l">l</span></span><span class="rg-b"><span class="m">e</span><span class="m">c</span><span class="m">t</span></span><small>Group</small></div></div>
+      <div class="hero-mark" aria-hidden="true"><div class="tilt"><canvas id="heroMark"></canvas><div class="hero-word rg" id="heroWord"><span class="rg-a">Ref<span class="rg-l">l</span></span><span class="rg-b"><span class="m">e</span><span class="m">c</span><span class="m">t</span></span><small>Group</small></div></div></div>
       <dl class="kv">
         <dt>Experience</dt><dd>More than twenty years in construction</dd>
         <dt>Services</dt><dd>Cost planning, quantity surveying, estimating and tendering</dd>
         <dt>Engagement</dt><dd>Fixed fee per project, confirmed in writing before work commences</dd>
       </dl>
-      <button class="btn" type="button" data-open-form>Request a fee proposal <span aria-hidden="true">&rarr;</span></button>
+      <div class="cta-row"><button class="btn" type="button" data-open-form>Request a fee proposal <span aria-hidden="true">&rarr;</span></button><button class="btn ghost" type="button" data-book>Book a 15-minute call</button></div>
     </div>
   </div>
   </section>
@@ -656,6 +757,137 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
         <article><div class="n">4</div><h3>Qualification</h3><p>Where the documents are silent, the assumption adopted is recorded in the bill rather than raised as a query during preparation. Temporary works, hazardous materials and undetailed joinery are carried as provisional or coverall items so that no allowance is concealed within a rate. The items in which the documentation, the site or the program expose the tender figure are entered in the risk register, and alternatives that would satisfy the design intent at lower cost are entered in the value schedule.</p></article>
         <article><div class="n">5</div><h3>Issue and tender support</h3><p>The bill is issued by trade in the client's preferred format, accompanied by the drawing register, the schedule of qualifications, the risk register and the value schedule. Queries arising during the tender period are answered by reference to the bill.</p></article>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="story" aria-labelledby="storyT">
+    <div class="wrap">
+      <div class="intro" data-fx="fade">
+        <div><div class="eyebrow">In practice</div><h2 id="storyT">From drawing to award.</h2></div>
+        <p>One trade followed from the issued drawing to the let figure: measured, entered in the bill, rated, and every quotation levelled against the same scope.</p>
+      </div>
+      <div class="story">
+        <ol class="story-steps">
+          <li class="on"><span class="k">01</span><h3>Measured from the drawing</h3><p>The ground slab is taken off drawing S-201, Revision C. Every dimension is recorded against the drawing and revision from which it is read.</p></li>
+          <li><span class="k">02</span><h3>Entered in the bill</h3><p>Each item is described, quantified and referenced to its source, so that any quantity can be traced back to the drawing.</p></li>
+          <li><span class="k">03</span><h3>Rated</h3><p>Rates are applied to the measured quantities. The rock excavation the geotechnical report warns of is carried as a provisional item, priced where it can be seen.</p></li>
+          <li><span class="k">04</span><h3>Quotations levelled</h3><p>Each quotation is adjusted for what it leaves out. The lowest headline price is not always the lowest price for the scope.</p></li>
+        </ol>
+        <div class="story-stage" aria-hidden="true">
+          <div class="sheet">
+            <div class="sheet-head"><span><b>Trade 05</b> &middot; Concrete<span class="hide-s"> &middot; Ground slab</span></span><span id="stLbl">S-201 Rev C</span></div>
+            <div class="sheet-body">
+              <div class="lay lay-plan">
+                <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">
+                  <defs><pattern id="htc" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b89d78" stroke-width="1"/></pattern></defs>
+                  <rect class="hatch" x="50" y="50" width="300" height="150" fill="url(#htc)" opacity=".5"/>
+                  <g class="gd"><line x1="150" y1="38" x2="150" y2="212"/><line x1="250" y1="38" x2="250" y2="212"/><line x1="38" y1="125" x2="362" y2="125"/></g>
+                  <text class="gl" x="47" y="232">A</text><text class="gl" x="147" y="232">B</text><text class="gl" x="247" y="232">C</text><text class="gl" x="347" y="232">D</text>
+                  <rect class="ln" x="50" y="50" width="300" height="150"/>
+                  <g class="dims"><line class="dm" x1="50" y1="28" x2="350" y2="28"/><line class="dm" x1="50" y1="22" x2="50" y2="34"/><line class="dm" x1="350" y1="22" x2="350" y2="34"/><text x="200" y="20" text-anchor="middle">24 600</text>
+                  <line class="dm" x1="372" y1="50" x2="372" y2="200"/><line class="dm" x1="366" y1="50" x2="378" y2="50"/><line class="dm" x1="366" y1="200" x2="378" y2="200"/><text x="388" y="128" text-anchor="middle" transform="rotate(90 388 128)">12 300</text></g>
+                  <g class="area"><rect x="138" y="108" width="124" height="34" rx="4" fill="#fff" opacity=".92"/><text class="ar" x="200" y="131" text-anchor="middle">302.58 m²</text></g>
+                </svg>
+              </div>
+              <div class="lay lay-bill">
+                <table class="tb">
+                  <thead><tr><th>Description</th><th class="n">Qty</th><th>Unit</th><th class="n rt">Rate</th><th class="n rt">Amount</th></tr></thead>
+                  <tbody>
+                    <tr class="r"><td>Concrete 32 MPa, slab 200 thick<small>S-201 C</small></td><td class="n">60.52</td><td>m³</td><td class="n rt">330.00</td><td class="n rt am" data-v="19971.60">19,971.60</td></tr>
+                    <tr class="r"><td>Mesh SL82 to slab<small>S-201 C</small></td><td class="n">302.58</td><td>m²</td><td class="n rt">14.00</td><td class="n rt am" data-v="4236.12">4,236.12</td></tr>
+                    <tr class="r"><td>Formwork to slab edge, 200 high<small>S-201 C</small></td><td class="n">73.80</td><td>m</td><td class="n rt">45.00</td><td class="n rt am" data-v="3321.00">3,321.00</td></tr>
+                    <tr class="r"><td>Polythene membrane 0.2 mm<small>S-201 C</small></td><td class="n">302.58</td><td>m²</td><td class="n rt">4.50</td><td class="n rt am" data-v="1361.61">1,361.61</td></tr>
+                    <tr class="r prov"><td>Provisional: rock excavation<small>GR-01</small></td><td class="n">20.00</td><td>m³</td><td class="n rt">180.00</td><td class="n rt am" data-v="3600.00">3,600.00</td></tr>
+                    <tr class="tot rt"><td>Trade total</td><td></td><td></td><td></td><td class="n am" data-v="32490.33">32,490.33</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="lay lay-quotes">
+                <div class="quotes">
+                  <h4>Quotations received &middot; levelled to the bill</h4>
+                  <div class="q"><b>Subcontractor A</b><span class="hd">Quoted 29,800</span><span class="adj">+ membrane 1,362 &nbsp;+ slab edge formwork 3,321 (excluded)</span><span>Levelled</span><span class="lv">34,483</span></div>
+                  <div class="q rec"><span class="tag">Recommended</span><b>Subcontractor B</b><span class="hd">Quoted 33,900</span><span class="adj">Complete to the bill</span><span>Levelled</span><span class="lv">33,900</span></div>
+                  <div class="q"><b>Subcontractor C</b><span class="hd">Quoted 31,200</span><span class="adj">+ rock excavation, provisional 3,600 (excluded)</span><span>Levelled</span><span class="lv">34,800</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="story-note">Illustrative figures only.</p>
+    </div>
+  </section>
+
+  <section class="band" id="sample" aria-labelledby="sampleT">
+    <div class="wrap">
+      <div class="intro" data-fx="fade">
+        <div><div class="eyebrow">Sample bill</div><h2 id="sampleT">What the client receives.</h2></div>
+        <p>An extract from an illustrative concrete trade, with the three schedules that accompany every bill. Select an item to see where its quantity comes from.</p>
+      </div>
+      <div class="sb">
+        <div class="sb-tabs" role="tablist" aria-label="Sample bill">
+          <button role="tab" id="sbt-1" aria-controls="sbp-1" aria-selected="true">Bill of quantities</button>
+          <button role="tab" id="sbt-2" aria-controls="sbp-2" aria-selected="false" tabindex="-1">Assumptions</button>
+          <button role="tab" id="sbt-3" aria-controls="sbp-3" aria-selected="false" tabindex="-1">Risk register</button>
+          <button role="tab" id="sbt-4" aria-controls="sbp-4" aria-selected="false" tabindex="-1">Value schedule</button>
+        </div>
+        <div class="sb-panel" role="tabpanel" id="sbp-1" aria-labelledby="sbt-1">
+          <div class="sb-head"><span><b>Trade 05</b> &middot; Concrete</span><span>Measured from S-201 Rev C and GR-01</span></div>
+          <table>
+            <thead><tr><th>Item</th><th>Description</th><th class="n">Qty</th><th>Unit</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr class="it" tabindex="0" aria-expanded="false"><td>05.01</td><td>Concrete 32 MPa in ground slab, 200 thick<span class="chev">&rsaquo;</span></td><td class="n">60.52</td><td>m³</td><td class="ref">S-201 C</td></tr>
+              <tr class="src" hidden><td colspan="5">Slab between grids A&ndash;D and 1&ndash;3: <code>24.600 &times; 12.300 = 302.58 m²</code>, &times; <code>0.200</code> thick = <code>60.52 m³</code>. Thickness from S-201 section 2.</td></tr>
+              <tr class="it" tabindex="0" aria-expanded="false"><td>05.02</td><td>Concrete 32 MPa in edge thickening, 300 &times; 400 below slab<span class="chev">&rsaquo;</span></td><td class="n">8.86</td><td>m³</td><td class="ref">S-201 C</td></tr>
+              <tr class="src" hidden><td colspan="5">Perimeter <code>2 &times; (24.600 + 12.300) = 73.80 m</code>, &times; <code>0.300 &times; 0.400</code> = <code>8.86 m³</code>. Detail 4 on S-201.</td></tr>
+              <tr class="it" tabindex="0" aria-expanded="false"><td>05.03</td><td>Reinforcement mesh SL82 in ground slab<span class="chev">&rsaquo;</span></td><td class="n">302.58</td><td>m²</td><td class="ref">S-201 C</td></tr>
+              <tr class="src" hidden><td colspan="5">Net slab area, <code>302.58 m²</code>. Laps allowed in the rate (assumption 3).</td></tr>
+              <tr class="it" tabindex="0" aria-expanded="false"><td>05.04</td><td>Reinforcement N12 bars in edge thickening<span class="chev">&rsaquo;</span></td><td class="n">0.53</td><td>t</td><td class="ref">S-001 B</td></tr>
+              <tr class="src" hidden><td colspan="5">Not detailed. Taken at the stated ratio of <code>60 kg/m³</code>: <code>8.86 &times; 60 = 532 kg</code> = <code>0.53 t</code> (assumption 2).</td></tr>
+              <tr class="it" tabindex="0" aria-expanded="false"><td>05.05</td><td>Formwork to slab edge, 200 high<span class="chev">&rsaquo;</span></td><td class="n">73.80</td><td>m</td><td class="ref">S-201 C</td></tr>
+              <tr class="src" hidden><td colspan="5">Slab perimeter, <code>2 &times; (24.600 + 12.300) = 73.80 m</code>.</td></tr>
+              <tr class="it" tabindex="0" aria-expanded="false"><td>05.06</td><td>Polythene membrane 0.2 mm under slab, laps taped<span class="chev">&rsaquo;</span></td><td class="n">302.58</td><td>m²</td><td class="ref">S-201 C</td></tr>
+              <tr class="src" hidden><td colspan="5">Net slab area, <code>302.58 m²</code>. Laps allowed in the rate.</td></tr>
+              <tr class="it" tabindex="0" aria-expanded="false"><td>05.07</td><td>Sawn control joints with sealant<span class="chev">&rsaquo;</span></td><td class="n">36.90</td><td>m</td><td class="ref">S-201 C</td></tr>
+              <tr class="src" hidden><td colspan="5">Joints on grid 2, <code>24.600</code>, and grid C, <code>12.300</code>: <code>36.90 m</code>.</td></tr>
+              <tr class="it" tabindex="0" aria-expanded="false"><td>05.08</td><td>Excavation in rock below slab<span class="pv">Provisional</span><span class="chev">&rsaquo;</span></td><td class="n">20.00</td><td>m³</td><td class="ref">GR-01</td></tr>
+              <tr class="src" hidden><td colspan="5">The geotechnical report records sandstone at 0.8 to 1.2 m. Its extent is unknown, so a provisional quantity is carried and priced separately (risk register, item 1).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sb-panel" role="tabpanel" id="sbp-2" aria-labelledby="sbt-2" hidden>
+          <table>
+            <thead><tr><th>No.</th><th>Assumption</th><th>Applies to</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Slab thickness of 200 taken from S-201 section 2. No thickness is shown on the architectural drawings.</td><td>05.01</td></tr>
+              <tr><td>2</td><td>Reinforcement in edge thickenings is not detailed; taken at 60 kg/m³.</td><td>05.04</td></tr>
+              <tr><td>3</td><td>Mesh and membrane measured net; laps allowed in the rate.</td><td>05.03, 05.06</td></tr>
+              <tr><td>4</td><td>Sub-grade preparation and compaction measured in Trade 02, Earthworks.</td><td>&mdash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sb-panel" role="tabpanel" id="sbp-3" aria-labelledby="sbt-3" hidden>
+          <table>
+            <thead><tr><th>No.</th><th>Exposure</th><th>Source</th><th>Treatment in the bill</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Rock below slab level; extent unknown</td><td>GR-01</td><td>Provisional quantity, item 05.08, priced separately</td></tr>
+              <tr><td>2</td><td>Slab level at grid C differs by 50 mm between architectural and structural drawings</td><td>A-101 / S-201</td><td>Notified as a discrepancy; measured to the structural level</td></tr>
+              <tr><td>3</td><td>Program allows one week for the slab pour</td><td>Tender program</td><td>Pump and labour to be priced for a single pour</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sb-panel" role="tabpanel" id="sbp-4" aria-labelledby="sbt-4" hidden>
+          <table>
+            <thead><tr><th>No.</th><th>Alternative</th><th>Condition</th><th>Effect</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Fibre-reinforced concrete in lieu of SL82 mesh</td><td>Subject to the engineer's approval</td><td>Removes mesh placing; shortens the pour cycle</td></tr>
+              <tr><td>2</td><td>Edge thickening formed against the excavation</td><td>Where ground conditions permit</td><td>Removes slab edge formwork below ground</td></tr>
+              <tr><td>3</td><td>25 MPa in lieu of 32 MPa</td><td>Where the exposure classification permits</td><td>Lower concrete supply rate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sb-foot"><p>Illustrative extract. Not taken from a client project.</p><button class="btn" type="button" data-open-form>Request a fee proposal <span aria-hidden="true">&rarr;</span></button></div>
     </div>
   </section>
 
@@ -763,6 +995,22 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
     </div>
   </section>
 
+  <section class="band" id="insights-strip">
+    <div class="wrap">
+      <div class="ins" data-fx="fade">
+        <div><div class="eyebrow">Insights</div><h2>One article a week, on cost management and conversion strategy.</h2><p>Published each Monday. No other mail, and every email carries a one-click unsubscribe.</p><a class="read" href="/insights/">Read Insights &rarr;</a></div>
+        <div>
+          <form action="https://assets.mailerlite.com/jsonp/2777012/forms/203489536810943539/subscribe" method="post" target="_blank">
+            <input type="email" name="fields[email]" required placeholder="Email address" aria-label="Email address" autocomplete="email">
+            <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+          <p class="fine">By subscribing you agree to receive the Reflect Group Insights email. See <a href="/legal">privacy and terms</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="contact">
     <div class="wrap">
       <div class="intro" data-fx="fade">
@@ -774,7 +1022,7 @@ table.rates td:last-child{font-family:var(--display);font-size:1.25rem}
         <div class="c"><div class="l">Telephone</div><div class="v"><span id="phone">+61 426 950 040</span></div><div class="s">Petar Djolic, Managing Director</div></div>
         <div class="c"><div class="l">Practice</div><div class="v">Services provided<br>Australia wide</div><div class="s">Reflect Group Pty Ltd &middot; ABN 33 647 782 947</div></div>
       </div>
-      <p style="margin-top:2.5rem"><button class="btn" type="button" data-open-form>Request a fee proposal <span aria-hidden="true">&rarr;</span></button></p>
+      <p class="cta-row" style="margin-top:2.5rem"><button class="btn" type="button" data-open-form>Request a fee proposal <span aria-hidden="true">&rarr;</span></button><button class="btn ghost" type="button" data-book>Book a 15-minute call</button></p>
       <p class="fine">&copy; 2026 Reflect Group Pty Ltd &middot; ABN 33 647 782 947 &middot; <a href="/legal" style="color:inherit">Privacy and terms</a></p>
     </div>
   </section>
@@ -1131,6 +1379,105 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,fallback); else fallback();
 }));
 })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+/* ---------- Add-ons ---------- */
+/* Settings: fill these in to switch each service on. Empty = off. */
+const ADDONS={
+  CAL_LINK:'',      /* Cal.com booking link, e.g. 'reflectgroup/15min' */
+  CLARITY_ID:''     /* Microsoft Clarity project ID */
+};
+const toast=(msg)=>{let t=document.querySelector('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);} t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),3200);};
+
+/* Booking button (Cal.com popup) */
+(function(){
+  const btns=document.querySelectorAll('[data-book]'); if(!btns.length) return;
+  if(ADDONS.CAL_LINK){
+    (function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");
+    Cal("init",{origin:"https://cal.com"});
+    Cal("ui",{theme:"light",cssVarsPerTheme:{light:{"cal-brand":"#8a7557"}},hideEventTypeDetails:false});
+    btns.forEach(b=>{b.setAttribute('data-cal-link',ADDONS.CAL_LINK);b.setAttribute('data-cal-config','{"layout":"month_view"}');});
+  } else {
+    btns.forEach(b=>b.addEventListener('click',()=>toast('Preview: the booking calendar is connected once the Cal.com account is set up.')));
+  }
+})();
+
+/* Microsoft Clarity (loads only when an ID is set) */
+if(ADDONS.CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",ADDONS.CLARITY_ID);}
+
+/* Hero mark: tilts toward the cursor */
+(function(){
+  const t=document.querySelector('.hero-mark .tilt'); if(!t) return;
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box=t.closest('.hero'); let raf=0;
+  box.addEventListener('pointermove',e=>{ if(raf) return; raf=requestAnimationFrame(()=>{raf=0; const r=t.getBoundingClientRect(); const x=(e.clientX-(r.left+r.width/2))/innerWidth, y=(e.clientY-(r.top+r.height/2))/innerHeight; t.style.transform=`rotateY(${(x*22).toFixed(2)}deg) rotateX(${(-y*18).toFixed(2)}deg)`;}); });
+  box.addEventListener('pointerleave',()=>{t.style.transform='';});
+})();
+
+/* Sample bill: tabs and expandable source rows */
+(function(){
+  const sb=document.querySelector('.sb'); if(!sb) return;
+  const tabs=[...sb.querySelectorAll('[role=tab]')];
+  const sel=k=>{tabs.forEach((b,j)=>{const on=j===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});};
+  tabs.forEach((b,k)=>{b.addEventListener('click',()=>sel(k));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){e.preventDefault();const n=(k+d+tabs.length)%tabs.length;sel(n);tabs[n].focus();}});});
+  sb.querySelectorAll('tr.it').forEach(r=>{const tog=()=>{const o=r.getAttribute('aria-expanded')!=='true';r.setAttribute('aria-expanded',o);r.nextElementSibling.hidden=!o;}; r.addEventListener('click',tog); r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
+})();
+
+/* Reel: play video slides only while shown */
+(function(){
+  const vids=document.querySelectorAll('.reel .slide video'); if(!vids.length) return;
+  const sync=()=>vids.forEach(v=>{ if(v.closest('.slide').classList.contains('on')&&!document.hidden){v.play().catch(()=>{});} else v.pause(); });
+  new MutationObserver(sync).observe(document.querySelector('.reel'),{subtree:true,attributes:true,attributeFilter:['class']}); sync();
+})();
+
+/* Process story: one timeline, driven by scroll */
+addEventListener('DOMContentLoaded',()=>{
+  const st=document.getElementById('story'); if(!st||!window.gsap||!window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const q=s=>st.querySelectorAll(s), steps=[...q('.story-steps li')], lbl=document.getElementById('stLbl');
+  const fmt=v=>v.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const ams=[...q('.lay-bill .am')]; const cnt={v:0};
+  q('.lay-plan .ln, .lay-plan .gd line, .lay-plan .dm').forEach(el=>{const L=el.getTotalLength?el.getTotalLength():400; el.style.strokeDasharray=L; el.style.strokeDashoffset=L; el.dataset.len=L;});
+  gsap.set('#story .lay-plan',{opacity:1});
+  gsap.set(['#story .hatch','#story .dims text','#story .area','#story .gl'],{opacity:0});
+  gsap.set('#story .lay-bill .r',{opacity:0,y:14});gsap.set('#story .lay-bill',{opacity:0});
+  gsap.set(['#story .lay-bill .rt'],{opacity:0});
+  gsap.set('#story .lay-quotes',{opacity:0,y:30});
+  gsap.set('#story .q .adj, #story .q .lv',{opacity:0});
+  const tl=gsap.timeline({paused:true,defaults:{ease:'none'}});
+  /* 1. Drawing */
+  tl.to('#story .lay-plan .ln',{strokeDashoffset:0,duration:.35},0)
+    .to('#story .lay-plan .gd line',{strokeDashoffset:0,duration:.25,stagger:.05},.1)
+    .to('#story .gl',{opacity:1,duration:.1},.3)
+    .to('#story .lay-plan .dm',{strokeDashoffset:0,duration:.2},.4)
+    .to('#story .dims text',{opacity:1,duration:.1},.55)
+    .to('#story .hatch',{opacity:.5,duration:.2},.65)
+    .to('#story .area',{opacity:1,duration:.1},.8)
+  /* 2. Bill */
+    .to('#story .lay-plan',{opacity:0,scale:.92,duration:.25},1.05)
+    .to('#story .lay-bill',{opacity:1,duration:.1},1.1)
+    .to('#story .lay-bill .r',{opacity:1,y:0,duration:.2,stagger:.1},1.15)
+  /* 3. Rates */
+    .to('#story .lay-bill .rt',{opacity:1,duration:.15},2.05)
+    .to(cnt,{v:1,duration:.6,onUpdate:()=>ams.forEach(a=>a.textContent=fmt(+a.dataset.v*cnt.v))},2.15)
+  /* 4. Quotes */
+    .to('#story .lay-bill',{opacity:0,duration:.2},3.05)
+    .to('#story .lay-quotes',{opacity:1,y:0,duration:.25},3.1)
+    .to('#story .q .adj',{opacity:1,duration:.15,stagger:.1},3.35)
+    .to('#story .q .lv',{opacity:1,duration:.15,stagger:.1},3.55)
+    .to({},{duration:.25});
+  const labels=['S-201 Rev C','Bill · unpriced','Bill · rated','Quotations levelled'];
+  let cur=-1;
+  const mark=k=>{ if(k===cur) return; cur=k; steps.forEach((s,j)=>s.classList.toggle('on',j===k)); if(lbl) lbl.textContent=labels[k]; };
+  ScrollTrigger.create({trigger:'#story .story-steps',start:'top 55%',end:'bottom 55%',scrub:reduce?false:.6,
+    animation:reduce?undefined:tl,
+    onUpdate:self=>{ const k=Math.min(3,Math.floor(self.progress*4)); mark(k); if(reduce) tl.progress(Math.min(1,(k+1)/4)); }});
+  if(reduce) tl.progress(.25);
+  mark(0);
+});
 </script>
 </body>
 </html>
