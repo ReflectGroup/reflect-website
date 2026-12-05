@@ -1366,7 +1366,7 @@ const toast=(msg)=>{let t=document.querySelector('.toast'); if(!t){t=document.cr
     Cal("ui",{theme:"light",cssVarsPerTheme:{light:{"cal-brand":"#8a7557"}},hideEventTypeDetails:false});
     btns.forEach(b=>{b.setAttribute('data-cal-link',ADDONS.CAL_LINK);b.setAttribute('data-cal-config','{"layout":"month_view"}');});
   } else {
-    btns.forEach(b=>b.addEventListener('click',()=>toast('Preview: the booking calendar is connected once the Cal.com account is set up.')));
+    btns.forEach(b=>b.remove()); /* hidden until a Cal.com link is set */
   }
 })();
 
