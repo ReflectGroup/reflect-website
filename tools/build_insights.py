@@ -97,6 +97,9 @@ a{{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}}a:
 footer{{padding:2rem 0 3rem;font-size:.78rem;color:var(--mute)}} footer a{{color:inherit}}
 :focus-visible{{outline:2px solid var(--bronze);outline-offset:3px}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
+@view-transition{{navigation:auto}}
+::view-transition-old(root),::view-transition-new(root){{animation-duration:.35s}}
+@media (prefers-reduced-motion:reduce){{::view-transition-old(root),::view-transition-new(root){{animation:none}}}}
 </style>
 </head>
 <body>

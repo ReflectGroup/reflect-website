@@ -21,6 +21,9 @@ p{color:var(--ink-2);margin:0;line-height:1.55}
 a{display:inline-flex;align-items:center;gap:.6rem;margin-top:.6rem;text-decoration:none;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);background:var(--bronze);padding:.95rem 1.6rem;border-radius:999px;transition:background .3s}
 a:hover{background:var(--ink)}
 :focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style>
 </head>
 <body>
