@@ -787,14 +787,14 @@ html.js .xb-bar.in i{transform:none}
     <div class="wrap">
       <div class="intro" data-fx="fade">
         <div><div class="eyebrow">In practice</div><h2 id="storyT">From drawing to award.</h2></div>
-        <p>The whole service, followed through one trade: quantity surveying measures it and writes the bill, estimating rates it, and tendering issues it to subcontractors and levels the quotations that come back. Each stage can also be commissioned on its own.</p>
+        <p>The whole service, followed through one trade: quantity surveying measures it and writes the bill, estimating rates it, and tendering issues it to subcontractors and compares the quotations that come back. Each stage can also be commissioned on its own.</p>
       </div>
       <div class="story">
         <ol class="story-steps">
           <li class="on"><span class="k">01 &middot; Quantity surveying</span><h3>Measured from the drawing</h3><p>The ground slab is taken off drawing S-201, Revision C. Every dimension is recorded against the drawing and revision from which it is read.</p></li>
           <li><span class="k">02 &middot; Quantity surveying</span><h3>Entered in the bill</h3><p>Each item is described, quantified and referenced to its source, so that any quantity can be traced back to the drawing.</p></li>
           <li><span class="k">03 &middot; Estimating</span><h3>Rated</h3><p>Rates are applied to the measured quantities. The rock excavation the geotechnical report warns of is carried as a provisional item, priced where it can be seen.</p></li>
-          <li><span class="k">04 &middot; Tendering</span><h3>Issued and levelled</h3><p>The package goes to selected subcontractors, and each quotation that comes back is adjusted for what it leaves out. The lowest headline price is not always the lowest price for the scope.</p></li>
+          <li><span class="k">04 &middot; Tendering</span><h3>Issued and compared</h3><p>The package goes to selected subcontractors, and each quotation that comes back is adjusted for what it leaves out. The lowest headline price is not always the lowest price for the scope.</p></li>
         </ol>
         <div class="story-stage" aria-hidden="true">
           <div class="sheet">
@@ -827,7 +827,7 @@ html.js .xb-bar.in i{transform:none}
               </div>
               <div class="lay lay-quotes">
                 <div class="quotes">
-                  <h4>Quotations received &middot; levelled to the bill</h4>
+                  <h4>Quotations received &middot; compared against the bill</h4>
                   <div class="q"><b>Subcontractor A</b><span class="hd">Quoted 29,800</span><span class="adj">+ membrane 1,362 &nbsp;+ slab edge formwork 3,321 (excluded)</span><span>Levelled</span><span class="lv">34,483</span></div>
                   <div class="q rec"><span class="tag">Recommended</span><b>Subcontractor B</b><span class="hd">Quoted 33,900</span><span class="adj">Complete to the bill</span><span>Levelled</span><span class="lv">33,900</span></div>
                   <div class="q"><b>Subcontractor C</b><span class="hd">Quoted 31,200</span><span class="adj">+ rock excavation, provisional 3,600 (excluded)</span><span>Levelled</span><span class="lv">34,800</span></div>
@@ -1438,7 +1438,7 @@ addEventListener('DOMContentLoaded',()=>{
   const off=()=>matchMedia('(max-width:900px)').matches?Math.round(4.2*parseFloat(getComputedStyle(document.documentElement).fontSize)):Math.round(innerHeight*.12);
   gsap.set(stage,{position:'relative',top:'auto'});
   ScrollTrigger.create({trigger:story,pin:stage,pinSpacing:false,start:()=>'top top+='+off(),end:()=>'bottom top+='+(off()+stage.offsetHeight),invalidateOnRefresh:true});
-  const labels=['S-201 Rev C','Bill · unpriced','Bill · rated','Quotations levelled'];
+  const labels=['S-201 Rev C','Bill · unpriced','Bill · rated','Quotations compared'];
   let cur=-1;
   const mark=k=>{ if(k===cur) return; cur=k; steps.forEach((s,j)=>s.classList.toggle('on',j===k)); if(lbl) lbl.textContent=labels[k]; };
   ScrollTrigger.create({trigger:'#story .story-steps',start:'top 55%',end:'bottom 55%',scrub:reduce?false:.6,
